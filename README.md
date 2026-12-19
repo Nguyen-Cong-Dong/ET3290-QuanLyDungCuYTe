@@ -2,9 +2,9 @@
 
 Ứng dụng desktop cho Windows giúp khoa gửi dụng cụ và bộ phận kiểm soát nhiễm khuẩn (KSNK) theo dõi từng gói từ lúc tiếp nhận đến khi bàn giao. Khi một gói được nhận lại và đóng lại, người dùng vẫn tra được nguồn và lịch sử của mã cũ.
 
-**[Tải mã nguồn RC7 dạng ZIP](https://github.com/Nguyen-Cong-Dong/ET3290-QuanLyDungCuYTe/archive/refs/tags/rc7.zip)** · [Thử một phiếu](#demo) · [Cài lần đầu](#setup) · [Mở lại ứng dụng](#start)
+**[Tải mã nguồn RC7 dạng ZIP](https://github.com/Nguyen-Cong-Dong/ET3290-QuanLyDungCuYTe/archive/refs/tags/rc7-docs.1.zip)** · [Thử một phiếu](#demo) · [Cài lần đầu](#setup) · [Mở lại ứng dụng](#start)
 
-Đây là bản mô phỏng trên một máy, dùng Python, PySide6 và SQL Server. ZIP chứa mã nguồn và công cụ thiết lập, cần cài môi trường trước khi chạy. Chỉ sử dụng dữ liệu giả lập.
+Có thể xem quy trình và ví dụ bên dưới ngay trên GitHub. Để chạy trực tiếp trên Windows x64, hãy tải ZIP mã nguồn và làm theo hướng dẫn cài lần đầu. Ứng dụng dùng Python 3.14, PySide6 và SQL Server. Chỉ sử dụng dữ liệu mô phỏng.
 
 ## Xem nhanh qua một ví dụ
 
@@ -53,11 +53,13 @@ Các tài khoản khác gồm `demo.t` để đánh giá chất lượng khi đ�
 <a id="setup"></a>
 ## Cài lần đầu
 
-**Nên dùng máy ảo Windows 11 x64 mới, dành riêng cho đồ án.** Tạo điểm khôi phục máy ảo trước khi cấu hình. Các bước dưới đây tạo CSDL, tài khoản Windows, phân quyền tệp, cài chứng chỉ tin cậy cục bộ và khởi động lại dịch vụ SQL. Không thực hiện trên máy chủ dùng chung hoặc máy có dữ liệu thật.
+**Có thể cài trực tiếp trên máy tính Windows x64.** Hướng dẫn dưới đây dùng Windows 11 và SQL Server 2025 Developer. Gói mã nguồn chưa kèm trình thông dịch Python. Nếu máy đã có Python 3.14 x64, chạy `py -3.14 --version` để kiểm tra và dùng lại bản đó.
+
+**Trước khi cài**, kiểm tra máy có đang sử dụng SQL Server cho công việc khác hay không. Các bước này tạo cơ sở dữ liệu và tài khoản Windows, cấp quyền tệp, thêm chứng chỉ tin cậy cục bộ và khởi động lại dịch vụ SQL Server. Nếu instance mặc định đã phục vụ ứng dụng khác, có dữ liệu thật hoặc có chứng chỉ riêng, hãy dừng trước khi thay đổi cấu hình. Không chạy các lệnh thiết lập trên máy chủ dùng chung.
 
 ### 1. Chuẩn bị máy
 
-- Có Internet để tải phần mềm và các gói Python. Cài [CPython 3.14 x64](https://www.python.org/downloads/windows/) dùng chung cho mọi tài khoản Windows, kèm lệnh `py`. Phiên bản đã dùng là 3.14.10.
+- Cần Internet để tải phần mềm và các gói Python. Nếu máy chưa có, cài [CPython 3.14 x64](https://www.python.org/downloads/windows/) dùng chung cho mọi tài khoản Windows, kèm lệnh `py`. Phiên bản đã dùng là 3.14.10.
 - Cài [SQL Server 2025 Developer](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) với Database Engine, instance mặc định `MSSQLSERVER` và Windows Authentication. Thêm tài khoản cài đặt làm quản trị SQL. Cài [Microsoft ODBC Driver 18 for SQL Server x64](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server).
 - Trong SQL Server Configuration Manager, [bật TCP/IP cho MSSQLSERVER](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/enable-or-disable-a-server-network-protocol), kiểm tra cổng TCP 1433 và khởi động lại dịch vụ SQL Server. Chỉ thử cục bộ, không mở cổng ra Internet.
 - Giải nén ZIP. Chép nội dung thư mục chứa README vào `C:\ET3290` sao cho có `C:\ET3290\tools\start_app.cmd`. Tránh lồng thêm một cấp thư mục.
