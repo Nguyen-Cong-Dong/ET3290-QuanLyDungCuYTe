@@ -1,0 +1,9 @@
+[database]
+# Windows Authentication; không chứa mật khẩu SQL.
+server = "tcp:127.0.0.1,1433"
+name = "ET3290"
+driver = "ODBC Driver 18 for SQL Server"
+# Chỉ dùng khi chứng chỉ được SQL Server chọn có tên này.
+certificate_hostname = "localhost"
+connection_timeout = 5
+query_timeout = 15
